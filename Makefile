@@ -4,7 +4,7 @@ export
 
 COMPOSE := docker compose
 
-.PHONY: help env up down clean logs ps topics psql test
+.PHONY: help env up down clean logs ps topics psql migrate lag test
 
 help: ## Affiche cette aide
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -32,6 +32,14 @@ topics: ## Décrit les topics Kafka
 
 psql: ## Ouvre un shell psql dans le conteneur PostgreSQL
 	$(COMPOSE) exec postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
+
+migrate: ## Applique les scripts sql/ à une base existante (ils sont idempotents)
+	for f in $$(ls sql/*.sql | sort); do \
+		$(COMPOSE) exec -T postgres psql -q -v ON_ERROR_STOP=1 -U $(POSTGRES_USER) -d $(POSTGRES_DB) -f /docker-entrypoint-initdb.d/$$(basename $$f) || exit 1; \
+	done
+
+lag: ## Affiche le lag des consumer groups
+	$(COMPOSE) exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --all-groups
 
 test: ## Lance les tests unitaires
 	python -m pytest -v
