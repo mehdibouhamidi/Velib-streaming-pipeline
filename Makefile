@@ -34,8 +34,11 @@ psql: ## Ouvre un shell psql dans le conteneur PostgreSQL
 	$(COMPOSE) exec postgres psql -U $(POSTGRES_USER) -d $(POSTGRES_DB)
 
 migrate: ## Applique les scripts sql/ à une base existante (ils sont idempotents)
-	for f in $$(ls sql/*.sql | sort); do \
-		$(COMPOSE) exec -T postgres psql -q -v ON_ERROR_STOP=1 -U $(POSTGRES_USER) -d $(POSTGRES_DB) -f /docker-entrypoint-initdb.d/$$(basename $$f) || exit 1; \
+	for f in $$(ls sql/*.sql sql/*.sh | sort); do \
+		case $$f in \
+			*.sql) $(COMPOSE) exec -T postgres psql -q -v ON_ERROR_STOP=1 -U $(POSTGRES_USER) -d $(POSTGRES_DB) -f /docker-entrypoint-initdb.d/$$(basename $$f) || exit 1 ;; \
+			*.sh)  $(COMPOSE) exec -T postgres sh /docker-entrypoint-initdb.d/$$(basename $$f) || exit 1 ;; \
+		esac; \
 	done
 
 lag: ## Affiche le lag des consumer groups

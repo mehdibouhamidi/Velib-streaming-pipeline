@@ -1,0 +1,14 @@
+# Charge les dashboards JSON du dossier monté. Modifiables dans l'UI pour explorer,
+# mais la source de vérité reste le fichier versionné (dashboards as code).
+apiVersion: 1
+
+providers:
+  - name: velib
+    folder: Vélib'
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

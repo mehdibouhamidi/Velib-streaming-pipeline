@@ -1,0 +1,23 @@
+# Datasource PostgreSQL provisionnée au démarrage de Grafana.
+# Les valeurs ${...} sont lues dans l'environnement du conteneur : aucun secret dans le dépôt.
+apiVersion: 1
+
+datasources:
+  - name: Vélib PostgreSQL
+    uid: velib-pg            # référencé par le dashboard : stable d'un environnement à l'autre
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: postgres:5432
+    user: ${GRAFANA_DB_USER}
+    isDefault: true
+    editable: false
+    jsonData:
+      database: ${POSTGRES_DB}
+      sslmode: disable       # réseau Docker interne ; à activer hors démo
+      postgresVersion: 1600
+      timescaledb: false
+      maxOpenConns: 5
+      maxIdleConns: 2
+      connMaxLifetime: 14400
+    secureJsonData:
+      password: ${GRAFANA_DB_PASSWORD}
