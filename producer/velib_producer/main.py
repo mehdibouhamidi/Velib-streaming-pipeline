@@ -10,7 +10,7 @@ import time
 import httpx
 from confluent_kafka import Producer
 
-from . import gbfs
+from . import gbfs, health
 from .config import Settings
 from .dedup import ChangeDetector
 from .fetcher import FetchError, GbfsFetcher, backoff_delay
@@ -177,6 +177,7 @@ class ProducerApp:
         next_tick = time.monotonic()
         while not self.stop.is_set():
             self.tick()
+            health.beat(min_interval_s=0)
             next_tick += self.s.poll_interval_seconds
             if next_tick < time.monotonic():  # cycle plus long que l'intervalle : on recale
                 next_tick = time.monotonic()

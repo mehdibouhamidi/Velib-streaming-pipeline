@@ -157,7 +157,11 @@ LANGUAGE sql AS $$
                                        bikes, ebikes, ebike_share, avg_fill_rate)
         SELECT city, last_observed_at, stations, empty_stations, full_stations, offline_stations,
                bikes, ebikes, ebike_share, avg_fill_rate
-        FROM v_network_now
+        FROM v_network_now n
+        -- Pas d'agrégat tant que l'état courant est partiel (démarrage à vide, premier
+        -- lot) : il sous-estimerait tous les compteurs.
+        WHERE (SELECT count(*) FROM station_status_current c WHERE c.city = n.city)
+           >= 0.95 * (SELECT count(*) FROM stations s WHERE s.city = n.city)
         ON CONFLICT (city, ts) DO NOTHING
         RETURNING 1
     )

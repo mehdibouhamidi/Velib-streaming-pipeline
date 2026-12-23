@@ -12,8 +12,8 @@ help: ## Affiche cette aide
 env: ## Crée .env à partir de .env.example s'il n'existe pas
 	@test -f .env || cp .env.example .env
 
-up: env ## Lance toute la stack en arrière-plan
-	$(COMPOSE) up -d
+up: env ## Lance toute la stack en arrière-plan (reconstruit les images si le code a changé)
+	$(COMPOSE) up -d --build
 
 down: ## Arrête la stack (les données sont conservées)
 	$(COMPOSE) down

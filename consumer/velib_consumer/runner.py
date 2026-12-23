@@ -23,6 +23,7 @@ from collections import Counter
 import psycopg
 from confluent_kafka import Consumer, KafkaError, KafkaException, Message, TopicPartition
 
+from . import health
 from .config import Settings
 from .db import connect_with_retry
 from .handlers import HandlerResult
@@ -60,6 +61,7 @@ class BatchRunner:
         )
         try:
             while not self._stop.is_set():
+                health.beat()
                 msgs = self._consumer.consume(self._s.consumer_batch_size, self._s.consumer_poll_timeout_seconds)
                 batch = [m for m in msgs if self._keep(m)]
                 if batch:
@@ -200,6 +202,7 @@ class BatchRunner:
         """
         deadline = time.monotonic() + delay
         while not self._stop.is_set():
+            health.beat()  # vivant pendant une panne de la base : on attend, on n'est pas bloqué
             remaining = deadline - time.monotonic()
             if remaining <= 0:
                 return False
