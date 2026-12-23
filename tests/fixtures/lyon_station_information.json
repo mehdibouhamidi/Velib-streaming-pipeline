@@ -1,0 +1,66 @@
+{
+  "last_updated": "2026-12-23T17:27:58.224Z",
+  "ttl": 300,
+  "version": "3.0",
+  "data": {
+    "stations": [
+      {
+        "station_id": "1024",
+        "name": [
+          {
+            "text": "ROUVILLE",
+            "language": "fr"
+          },
+          {
+            "text": "ROUVILLE",
+            "language": "en"
+          }
+        ],
+        "lat": 45.769684,
+        "lon": 4.824607,
+        "address": "PLACE ROUVILLE",
+        "capacity": 17,
+        "_is_bonus": false,
+        "_has_overflow": false
+      },
+      {
+        "station_id": "1",
+        "name": [
+          {
+            "text": "WOOSTOWER 2025",
+            "language": "fr"
+          },
+          {
+            "text": "WOOSTOWER 2025",
+            "language": "en"
+          }
+        ],
+        "lat": 45.72463,
+        "lon": 4.829195,
+        "address": "Borne évènementielle n°1",
+        "capacity": 6,
+        "_is_bonus": false,
+        "_has_overflow": false
+      },
+      {
+        "station_id": "2",
+        "name": [
+          {
+            "text": "",
+            "language": "fr"
+          },
+          {
+            "text": "",
+            "language": "en"
+          }
+        ],
+        "lat": 0.0,
+        "lon": 0.0,
+        "address": "",
+        "capacity": 0,
+        "_is_bonus": false,
+        "_has_overflow": false
+      }
+    ]
+  }
+}

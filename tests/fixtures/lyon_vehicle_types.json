@@ -1,0 +1,45 @@
+{
+  "last_updated": "2026-12-23T16:47:24.532152075Z",
+  "ttl": 3600,
+  "version": "3.0",
+  "data": {
+    "vehicle_types": [
+      {
+        "vehicle_type_id": "mechanical",
+        "form_factor": "bicycle",
+        "propulsion_type": "human",
+        "name": [
+          {
+            "text": "Vélov",
+            "language": "fr"
+          },
+          {
+            "text": "Vélov",
+            "language": "en"
+          }
+        ],
+        "max_range_meters": 0,
+        "default_reserve_time": 900,
+        "return_constraint": "any_station"
+      },
+      {
+        "vehicle_type_id": "electrical",
+        "form_factor": "bicycle",
+        "propulsion_type": "electric_assist",
+        "name": [
+          {
+            "text": "Vélov",
+            "language": "fr"
+          },
+          {
+            "text": "Vélov",
+            "language": "en"
+          }
+        ],
+        "max_range_meters": 40000,
+        "default_reserve_time": 900,
+        "return_constraint": "any_station"
+      }
+    ]
+  }
+}

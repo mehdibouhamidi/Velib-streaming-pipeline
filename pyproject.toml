@@ -1,0 +1,23 @@
+# Configuration des outils de développement (le code est déployé via les Dockerfiles,
+# ce fichier ne sert qu'aux tests et au lint).
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Les deux services sont des dossiers indépendants (une image Docker chacun)
+pythonpath = ["producer", "consumer"]
+addopts = "-ra --strict-markers"
+markers = [
+    "db: nécessite PostgreSQL (TEST_DATABASE_URL), ignoré sinon",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+# E/W : style · F : erreurs (pyflakes) · I : ordre des imports · B : pièges courants · UP : syntaxe moderne
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["velib_producer", "velib_consumer"]

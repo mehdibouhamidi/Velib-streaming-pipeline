@@ -1,0 +1,5 @@
+# Dépendances de développement : celles des deux services + outils de test et de lint
+-r producer/requirements.txt
+-r consumer/requirements.txt
+pytest==9.2.0
+ruff==0.17.8

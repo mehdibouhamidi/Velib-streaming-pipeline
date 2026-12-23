@@ -4,7 +4,7 @@ export
 
 COMPOSE := docker compose
 
-.PHONY: help env up down clean logs ps topics psql migrate lag test
+.PHONY: help env up down clean logs ps topics psql migrate lag test lint
 
 help: ## Affiche cette aide
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -44,5 +44,12 @@ migrate: ## Applique les scripts sql/ à une base existante (ils sont idempotent
 lag: ## Affiche le lag des consumer groups
 	$(COMPOSE) exec kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server kafka:29092 --describe --all-groups
 
-test: ## Lance les tests unitaires
-	python -m pytest -v
+# Tests d'idempotence : PostgreSQL de la stack, dans un schéma temporaire supprimé à la fin
+TEST_DATABASE_URL ?= postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@localhost:$(POSTGRES_PORT)/$(POSTGRES_DB)
+
+test: ## Lance les tests (ceux qui utilisent PostgreSQL sont ignorés si la stack est arrêtée)
+	TEST_DATABASE_URL=$(TEST_DATABASE_URL) python -m pytest -v
+
+lint: ## Vérifie le style et le formatage (ruff)
+	ruff check .
+	ruff format --check .
